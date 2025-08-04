@@ -119,17 +119,36 @@ def organize_photos(source_dir, output_dir):
             shutil.copy2(source_path, dest_path) # Use copy2 to preserve metadata
 
 
-if __name__ == '__main__':
-    # IMPORTANT: Replace with the actual paths on your system
-    # Example:
-    # source_directory = "/Volumes/ExternalDrive/사진"
-    # output_directory = "/Users/gimboni/Desktop/사진정리"
+import tkinter as tk
+from tkinter import filedialog
 
-    source_directory = "INPUT_YOUR_SOURCE_DIRECTORY_HERE"
-    output_directory = "INPUT_YOUR_OUTPUT_DIRECTORY_HERE"
-    
-    if source_directory == "INPUT_YOUR_SOURCE_DIRECTORY_HERE" or output_directory == "INPUT_YOUR_OUTPUT_DIRECTORY_HERE":
-        print("Please update the 'source_directory' and 'output_directory' variables in the script.")
+def select_directory(title):
+    """Opens a dialog to select a directory."""
+    root = tk.Tk()
+    root.withdraw()  # Hide the main window
+    folder_path = filedialog.askdirectory(title=title)
+    return folder_path
+
+if __name__ == '__main__':
+    print("사진 정리 프로그램을 시작합니다.")
+
+    # 1. 원본 사진 폴더 선택
+    source_directory = select_directory("사진 원본 폴더를 선택하세요")
+    if not source_directory:
+        print("원본 폴더를 선택하지 않았습니다. 프로그램을 종료합니다.")
     else:
-        organize_photos(source_directory, output_directory)
-        print("Photo organization complete!")
+        print(f"선택된 원본 폴더: {source_directory}")
+
+        # 2. 정리된 사진을 저장할 폴더 선택
+        output_directory = select_directory("정리된 사진을 저장할 폴더를 선택하세요")
+        if not output_directory:
+            print("저장 폴더를 선택하지 않았습니다. 프로그램을 종료합니다.")
+        else:
+            print(f"선택된 저장 폴더: {output_directory}")
+            
+            # 3. 사진 정리 실행
+            try:
+                organize_photos(source_directory, output_directory)
+                print("\n사진 정리가 성공적으로 완료되었습니다!")
+            except Exception as e:
+                print(f"\n오류가 발생했습니다: {e}")
